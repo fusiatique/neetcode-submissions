@@ -1,0 +1,20 @@
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        // if (s.length() != t.length()) return false;
+        // char[] sa = s.toCharArray();
+        // char[] ta = t.toCharArray();
+        // Arrays.sort(sa);
+        // Arrays.sort(ta);
+        // return Arrays.equals(sa, ta);
+
+        // time efficient method
+        if (s.length() != t.length()) return false;
+        Map<Character, Integer> sm = new HashMap<>();
+        Map<Character, Integer> tm = new HashMap<>();
+        for (int i = 0; i < s.length(); i++) {
+            sm.put(s.charAt(i), sm.getOrDefault(s.charAt(i), 0)+1);
+            tm.put(t.charAt(i), tm.getOrDefault(t.charAt(i), 0)+1);
+        }
+        return sm.equals(tm);
+    }
+}
